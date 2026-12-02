@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARMS — Athena Racing Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0E14;--card:#141821;--bd:#242A38;--el:#1B2130;--red:#E11D48;--amb:#F59E0B;--grn:#10B981;--tx:#F8FAFC;--mu:#94A3B8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:500 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh}
+.sg{font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,14,20,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,5vw,80px);flex-wrap:wrap}
+.logo{cursor:pointer}.logo b{display:block;font:700 24px 'Space Grotesk';color:var(--red);letter-spacing:.15em;line-height:1}
+.logo small{font-size:8px;letter-spacing:.14em;color:var(--mu)}
+.links{display:flex;gap:26px;flex-wrap:wrap}.links a{color:var(--mu);font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+.links a.on,.links a:hover{color:var(--tx);border-color:var(--red)}
+.nr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:8px;padding:11px 22px;font:600 14px 'Plus Jakarta Sans';cursor:pointer;color:#fff;background:var(--red);transition:.15s}
+.btn:hover{filter:brightness(1.12)}.btn.o{background:transparent;border-color:#475569;color:var(--tx)}.btn.g{background:var(--grn)}.btn.d{background:var(--el);border-color:var(--bd);color:var(--tx)}.btn.s{padding:8px 14px;font-size:13px}.btn.w{width:100%}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--el);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.av{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 12px 'Space Grotesk'}
+main{padding:clamp(28px,5vw,56px) clamp(16px,5vw,80px) 120px;max-width:1440px;margin:auto}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.mu{color:var(--mu)}.sub{color:var(--mu);margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:24px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.hero{display:grid;gap:24px;grid-template-columns:7fr 5fr;align-items:center;margin-bottom:56px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--mu);text-transform:uppercase}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:700;letter-spacing:.05em}
+.b-g{background:rgba(16,185,129,.15);color:var(--grn)}.b-a{background:rgba(245,158,11,.15);color:var(--amb)}.b-r{background:rgba(225,29,72,.15);color:var(--red)}.b-m{background:var(--el);color:var(--mu)}
+.qr{display:flex;gap:10px;align-items:center;background:var(--el);border-radius:8px;padding:13px 16px;margin-top:10px;flex-wrap:wrap}
+.lk{color:var(--red);font-weight:700;cursor:pointer;display:inline-block;margin-top:14px}
+.img{background:var(--el);height:150px;display:grid;place-items:center;color:var(--mu);font-size:11px;letter-spacing:.14em;border-radius:8px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab{background:var(--card);border:1px solid var(--bd);color:var(--mu);border-radius:999px;padding:9px 20px;font:600 14px 'Plus Jakarta Sans';cursor:pointer}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.sv{display:flex;flex-direction:column;gap:14px;border:1px solid var(--bd)}.sv.on{border:2px solid var(--red);background:linear-gradient(rgba(225,29,72,.07),rgba(225,29,72,.07)),var(--card)}
+.price{font:700 28px 'Space Grotesk'}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:11px;letter-spacing:.12em;color:var(--mu);padding:10px 12px;background:var(--el)}td{padding:13px 12px;border-top:1px solid var(--bd)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.fbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(920px,calc(100% - 24px));background:var(--card);border:1px solid var(--red);border-radius:14px;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:30;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.fbar div b{font:700 18px 'Space Grotesk'}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:grid;place-items:center;padding:16px;overflow:auto}
+.md{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:28px;width:min(480px,100%);max-height:94vh;overflow:auto}
+.md.wide{width:min(640px,100%)}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;color:var(--tx);font:500 14px 'Plus Jakarta Sans'}
+input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
+.ck{display:flex;gap:10px;align-items:center;margin:0;padding:9px 12px;background:var(--el);border-radius:8px;font-weight:500;cursor:pointer}
+.ck input{width:auto}
+.step{display:flex;gap:14px;padding:14px;border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;background:var(--el);align-items:flex-start}
+.step.act{border-color:var(--amb);background:rgba(245,158,11,.08)}.step.done{border-color:rgba(16,185,129,.5)}
+.sn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Space Grotesk';background:var(--bd);color:var(--mu);flex:none}
+.act .sn{background:var(--amb);color:#0B0E14}.done .sn{background:var(--grn);color:#fff}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grn)}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;border-top:1px solid var(--bd);margin-top:10px}
+.ban{border:1px solid var(--amb);background:rgba(245,158,11,.1);border-radius:12px;padding:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.toast{position:fixed;top:80px;right:16px;background:var(--grn);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;z-index:90}
+.two{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media(max-width:860px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--bd);padding:24px clamp(16px,5vw,80px);color:var(--mu);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="fbar"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const SV=[
+{id:1,c:'Servis Rutin',n:'Servis Rutin Lengkap',m:60,p:120000},{id:2,c:'Servis Rutin',n:'Ganti Oli + Filter',m:30,p:85000},{id:3,c:'Servis Rutin',n:'Tune Up Harian',m:45,p:95000},{id:4,c:'Servis Rutin',n:'Kirian / CVT Race',m:60,p:150000},
+{id:5,c:'Tuning ECU',n:'Remap ECU Standalone',m:90,p:350000},{id:6,c:'Tuning ECU',n:'ECU Basic Map',m:60,p:250000},{id:7,c:'Tuning ECU',n:'AFR Tuning',m:75,p:300000},
+{id:8,c:'Bore Up',n:'Paket Bore Up Harian',m:180,p:450000},{id:9,c:'Bore Up',n:'Bore Up Racing',m:240,p:850000},{id:10,c:'Bore Up',n:'Porting Polish',m:120,p:400000},
+{id:11,c:'Dyno Test',n:'Dyno Test Standalone',m:30,p:100000},{id:12,c:'Dyno Test',n:'Dyno + Print Chart',m:45,p:150000},{id:13,c:'Dyno Test',n:'Dyno Before–After',m:60,p:220000}];
+const CATS=['Semua','Servis Rutin','Tuning ECU','Bore Up','Dyno Test'];
+const STG=['Penerimaan & Check-in','Inspeksi Awal','Pembongkaran','Pengerjaan & Pemasangan Part','Dyno Test & Quality Control','Motor Siap Diambil'];
+const FAC=[['Dyno Test Room','Dynomite Chassis dyno untuk pengukuran HP & torsi akurat.'],['Ruang Bubut & Porting Polish','Bubut presisi, porting, dan polish kepala silinder.'],['ECU Remap Station','ECU remap & AFR analyzer untuk map yang aman dan responsif.'],['Pit & Ruang Tunggu AC','Pit rapi dan ruang tunggu ber-AC dengan monitor antrean live.']];
+const REV=[['Vario 125 • Bore Up','Tarikan atas jauh lebih galak, foto part sebelum-sesudah dikirim lengkap. Progres bisa dipantau dari HP.'],['CRF 150L • Tuning ECU','Hasil dyno naik jelas, AFR stabil di semua rpm. Mekaniknya transparan soal part tambahan.'],['NMAX 155 • Kirian CVT','Akselerasi awal lebih responsif, estimasi waktu pas dengan antrean. Ruang tunggunya nyaman.']];
+const REM=[['Ganti Oli Mesin',2000,11000],['Servis CVT / Kirian',6000,8000],['Ganti Busi Racing',8000,6000],['Cek Kampas Rem',5000,9000]];
+const RP=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO={nama:'Arel',email:'arel@athenaracing.id',pw:'demo123',hp:'081234567890',odo:12480,motors:[{m:'Honda Vario 125',p:'AB 1234 XY'},{m:'Honda CRF 150L',p:'AB 5678 CD'}]};
+let S={user:null,users:[DEMO],sel:[],cat:'Semua',next:7,bk:null,tab:'login',
+queue:[{k:'ART-003',mo:'Vario 125',sv:'Tuning ECU',pit:'Pit 01',st:'Dikerjakan'},{k:'ART-004',mo:'NMAX 155',sv:'Bore Up',pit:'Pit 02',st:'Dikerjakan'},{k:'ART-005',mo:'Vario 150',sv:'Remap ECU',pit:'-',st:'Menunggu'},{k:'ART-006',mo:'CRF 150L',sv:'Servis Rutin',pit:'-',st:'Menunggu'}]};
+try{const j=localStorage.getItem('arms_v1');if(j){const o=JSON.parse(j);S=Object.assign(S,o)}}catch(e){}
+const save=()=>{try{localStorage.setItem('arms_v1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const page=()=>{const h=location.hash.slice(1);return ['beranda','live','fasilitas','layanan','ulasan','kontak','antrean'].includes(h)?h:'beranda'};
+const go=p=>{if(location.hash.slice(1)===p)render();else location.hash=p};
+const sv=id=>SV.find(x=>x.id==id);
+const selSum=()=>{const a=S.sel.map(sv);return{n:a.length,m:a.reduce((s,x)=>s+x.m,0),p:a.reduce((s,x)=>s+x.p,0)}};
+const waiting=()=>S.queue.filter(q=>q.st!=='Dikerjakan').length;
+function toast(t){$('toast').innerHTML='<div class="toast">'+E(t)+'</div>';setTimeout(()=>$('toast').innerHTML='',2400)}
+function nav(){const p=page(),L=[['live','Live Antrian'],['fasilitas','Fasilitas'],['layanan','Layanan'],['ulasan','Ulasan'],['kontak','Contact']];
+const u=S.user;return `<div class="nav"><div class="logo" data-a="go" data-v="beranda"><b>ARMS</b><small>ATHENA RACING MANAGEMENT SYSTEM</small></div>
+<div class="links">${L.map(l=>`<a href="#${l[0]}" class="${p===l[0]?'on':''}">${l[1]}</a>`).join('')}</div>
+<div class="nr">${u?`<span class="pill"><span class="av">${E(u.nama[0].toUpperCase())}</span>${E(u.nama)} • ${E(u.motors[0].m.replace('Honda ',''))}</span><button class="btn o s" data-a="go" data-v="antrean">Antrean Saya</button><button class="btn d s" data-a="logout">Keluar</button>`:`<button class="btn s" data-a="auth">Masuk / Daftar</button>`}</div></div>`}
+function widget(){const q=S.queue.filter(x=>x.st==='Dikerjakan');return `<div class="card"><div class="lbl">LIVE QUEUE WIDGET</div><div style="display:flex;gap:12px;align-items:center;margin:14px 0"><span class="badge b-g">● LIVE</span><b style="font-size:18px">Antrian Hari Ini</b></div>
+${q.map(x=>`<div class="qr"><span class="mu">${x.pit}:</span><b class="sg" style="font-size:18px">${x.k}</b><span class="mu">(${E(x.sv)})</span></div>`).join('')}
+<p style="margin-top:16px;color:var(--amb);font-weight:700">● Menunggu: ${waiting()} Motor (~${waiting()*15} mnt)</p><span class="lk" data-a="go" data-v="live">Buka Papan Antrian Penuh →</span></div>`}
+function svcCard(s){const on=S.sel.includes(s.id);return `<div class="card sv ${on?'on':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:18px">${s.n}</b><span class="badge b-m">${s.c}</span></div>
+<div><div class="lbl">Estimasi Waktu</div><b class="sg">${s.m} Menit</b></div><div><div class="lbl">Estimasi Tarif</div><div class="price">${RP(s.p)}</div></div>
+<button class="btn ${on?'':'d'} w" data-a="tog" data-v="${s.id}" style="${on?'':'border-color:var(--bd)'}">${on?'✓ Terpilih':'Pilih Layanan'}</button></div>`}
+const P={
+beranda:()=>`<div class="hero"><div><h1>Performa Racing Terukur & Transparan</h1><p class="sub" style="margin:20px 0 28px;font-size:18px">Pantau progres motor, bukti foto part, & antrian bengkel langsung dari HP.</p><div style="display:flex;gap:14px;flex-wrap:wrap"><button class="btn" data-a="book" style="padding:15px 30px">Booking Servis</button><button class="btn o" data-a="go" data-v="fasilitas" style="padding:15px 30px">Lihat Fasilitas</button></div></div>${widget()}</div>
+<h2>Layanan Unggulan</h2><p class="sub">Pilih paket dan booking dalam hitungan menit.</p><div class="grid">${[8,5,4].map(i=>svcCard(sv(i))).join('')}</div>
+<div style="margin-top:20px"><button class="btn d" data-a="go" data-v="layanan">Lihat Semua Layanan →</button></div>`,
+live:()=>{const pit=n=>S.queue.find(q=>q.pit===n);return `<h2>Live Antrian</h2><p class="sub">Monitor Pit 01–03 dan antrian harian secara real-time.</p><div class="grid" style="margin-bottom:28px">${['Pit 01','Pit 02','Pit 03'].map(n=>{const q=pit(n);return `<div class="card"><div style="display:flex;justify-content:space-between"><span class="lbl">${n}</span><span class="badge ${q?'b-g':'b-m'}">${q?'● AKTIF':'KOSONG'}</span></div><div class="sg" style="font-size:26px;margin:12px 0 4px">${q?q.k:'Tersedia'}</div><div class="mu">${q?E(q.mo)+' • '+E(q.sv):'Siap menerima motor berikutnya'}</div></div>`}).join('')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><h2 style="margin:0">Antrian Harian</h2><button class="btn" data-a="book">Ambil Slot Antrian</button></div>
+<div class="tw"><table><tr><th>NO</th><th>MOTOR</th><th>LAYANAN</th><th>PIT</th><th>STATUS</th></tr>${S.queue.map(q=>`<tr><td class="sg">${q.k}</td><td>${E(q.mo)}</td><td>${E(q.sv)}</td><td>${q.pit}</td><td><span class="badge ${q.st==='Dikerjakan'?'b-g':'b-a'}">${q.st}</span></td></tr>`).join('')}</table></div>`},
+fasilitas:()=>`<h2>Fasilitas & Peralatan Athena Racing</h2><p class="sub">Ruang kerja presisi untuk tuning, bubut, dan pengujian performa.</p><div class="grid">${FAC.map(f=>`<div class="card" style="padding:0;overflow:hidden"><div class="img" style="border-radius:0;height:170px">IMAGE 16:9</div><div style="padding:20px"><b style="font-size:17px">${f[0]}</b><p class="mu" style="margin-top:6px">${f[1]}</p></div></div>`).join('')}</div>`,
+layanan:()=>`<h2>Katalog Layanan & Estimasi Tarif</h2><p class="sub">Pilih lebih dari satu layanan sekaligus, lalu lanjut booking.</p><div class="tabs">${CATS.map(c=>`<button class="tab ${S.cat===c?'on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div><div class="grid">${SV.filter(s=>S.cat==='Semua'||s.c===S.cat).map(svcCard).join('')}</div>`,
+ulasan:()=>`<h2>Ulasan Terverifikasi Pelanggan</h2><p class="sub">Dari pelanggan yang benar-benar servis di Athena Racing.</p><div class="grid">${REV.map(r=>`<div class="card" style="display:flex;flex-direction:column;gap:14px"><span style="color:var(--amb);letter-spacing:4px;font-size:18px">★★★★★</span><span class="pill" style="align-self:start">${r[0]}</span><div class="img">FOTO HASIL / DYNO</div><p>“${r[1]}”</p><span style="color:var(--grn);font-size:12px;font-weight:700">✓ Pelanggan Terverifikasi</span></div>`).join('')}</div>`,
+kontak:()=>`<h2>Kontak & Lokasi Bengkel</h2><p class="sub">Konsultasikan kebutuhan motor racing Anda langsung dengan mekanik kami.</p><div class="two"><div class="card"><div class="lbl">Alamat Bengkel</div><p style="margin:6px 0 20px;font-weight:600">Athena Racing — Jl. Raya Racing No. 88, Yogyakarta</p><div class="lbl">Jam Operasional</div><p style="margin-top:6px;font-weight:600">Senin – Sabtu • 09.00 – 18.00 WIB</p><p class="mu">Minggu • Tutup</p><div class="img" style="margin-top:20px;height:180px">PETA LOKASI</div></div><div class="card"><b style="font-size:20px">Butuh konsultasi sebelum booking?</b><p class="mu" style="margin:10px 0 20px">Tanya mekanik kami soal setting, part, dan estimasi biaya.</p><a class="btn g w" style="display:block;text-align:center" href="https://wa.me/6281200000000" target="_blank" rel="noopener">WhatsApp Konsultasi</a></div></div>`,
+antrean:()=>{const u=S.user,b=S.bk;if(!u)return `<div class="card" style="text-align:center;padding:48px"><h2>Antrean Saya</h2><p class="sub">Masuk untuk melihat tracker, pengingat servis, dan nota digital.</p><button class="btn" data-a="auth">Masuk / Daftar</button></div>`;
+const rem=REM.map(r=>{const due=r[2]+r[1],left=due-u.odo,pc=Math.max(0,Math.min(100,100-left/r[1]*100));return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${r[0]}</b><span class="badge ${left<=0?'b-r':left<500?'b-a':'b-g'}">${left<=0?'Terlambat '+(-left)+' km':left+' km lagi'}</span></div><div class="bar" style="margin-top:6px"><i style="width:${pc}%;background:${left<=0?'var(--red)':left<500?'var(--amb)':'var(--grn)'}"></i></div></div>`}).join('');
+const odo=`<div class="card"><h2 style="font-size:22px">Odometer & Pengingat Servis Racing</h2><p class="sub" style="margin-bottom:12px">Interval servis berkala berdasarkan kilometer motor.</p><div class="sg" style="font-size:38px">${u.odo.toLocaleString('id-ID')} <span class="mu" style="font-size:16px">km</span></div><form data-f="odo" style="display:flex;gap:10px;margin:12px 0 20px"><input name="odo" type="number" min="0" placeholder="Update odometer (km)" required><button class="btn s">Simpan</button></form>${rem}</div>`;
+if(!b)return `<h2>Antrean Saya</h2><p class="sub">Belum ada booking aktif.</p><div class="card" style="margin-bottom:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><b>Belum ada servis berjalan. Booking sekarang untuk mendapat nomor antrean.</b><button class="btn" data-a="book">Booking Servis</button></div>${odo}`;
+const items=b.ids.map(sv),sub=items.reduce((s,x)=>s+x.p,0),part=b.part==='ok'?b.pp:0,gt=sub+part,mins=items.reduce((s,x)=>s+x.m,0);
+const stp=STG.map((n,i)=>{const c=i<b.st?'done':i===b.st?'act':'';return `<div class="step ${c}"><div class="sn">${c==='done'?'✓':'0'+(i+1)}</div><div style="flex:1"><b>${n}</b><div class="mu" style="font-size:12px">${c==='done'?'Selesai':c==='act'?'Sedang berlangsung':'Menunggu'}</div></div>${i<=b.st?`<div class="img" style="width:92px;height:56px;font-size:9px;letter-spacing:.08em">FOTO ${i+1}</div>`:''}</div>`}).join('');
+const ban=b.part==='pending'?`<div class="ban"><div><span class="badge b-a">PART APPROVAL</span><p style="margin-top:8px;font-weight:700">Mekanik menemukan ring piston aus — disarankan ganti <u>Piston Ring Racing</u> (+${RP(b.pp)}).</p></div><div style="display:flex;gap:10px"><button class="btn g s" data-a="ok">Setujui</button><button class="btn o s" style="border-color:var(--red);color:var(--red)" data-a="no">Tolak</button></div></div>`:`<div class="ban" style="border-color:${b.part==='ok'?'var(--grn)':'var(--bd)'};background:var(--el)"><b>${b.part==='ok'?'✓ Part tambahan disetujui (+'+RP(b.pp)+')':'✕ Part tambahan ditolak — total tidak berubah'}</b></div>`;
+return `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2>Antrean Saya</h2><p class="sub" style="margin-bottom:12px">${E(b.mo)} • ${E(b.pl)} • ${b.date} ${b.time}</p></div><div style="text-align:right"><div class="lbl">NOMOR ANTREAN</div><div class="sg" style="font-size:34px;color:var(--amb)">${b.k}</div></div></div>
+<div class="two" style="margin-top:6px"><div class="card"><h2 style="font-size:22px">Tracker 6 Tahap</h2><div class="bar" style="margin:10px 0 18px"><i style="width:${Math.round((b.st+1)/6*100)}%"></i></div>${stp}${b.st<5?'<button class="btn d s" data-a="adv">Simulasi: Lanjut Tahap →</button>':''}</div>
+<div><div class="card" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between"><div><div class="lbl">Nota Digital</div><b class="sg" style="font-size:22px">#INV-ARMS-${String(b.k).slice(-3)}</b></div><span class="badge b-a">Est. ${mins} Menit</span></div>${ban}
+${items.map(x=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd)"><span>${x.n}</span><b class="sg">${RP(x.p)}</b></div>`).join('')}
+<div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd)"><span>Part Tambahan (Piston Ring)</span><b class="sg">${RP(part)}</b></div>
+<div class="tot"><b>Grand Total</b><b class="sg" style="font-size:30px;color:var(--red)">${RP(gt)}</b></div>
+<div class="two" style="margin-top:18px;gap:12px"><div><div class="img" style="height:110px">FOTO</div><p style="font-size:12px;font-weight:700;margin-top:6px">Part Lama</p></div><div><div class="img" style="height:110px">${b.part==='ok'||b.st>=3?'FOTO':'MENUNGGU'}</div><p style="font-size:12px;font-weight:700;margin-top:6px">Part Baru Terpasang</p></div></div></div>${odo}</div></div>`}
+};
+function render(){const p=page();$('app').innerHTML=nav()+'<main>'+P[p]()+'</main><footer><span>© 2026 ARMS — Athena Racing Management System.</span><b class="sg" style="color:var(--red);letter-spacing:.15em">ARMS</b></footer>';
+const s=selSum();$('fbar').innerHTML=s.n?`<div class="fbar"><div><span class="lbl">Paket</span><br><b>${s.n}</b></div><div><span class="lbl">Estimasi Waktu</span><br><b>${s.m} mnt</b></div><div><span class="lbl">Total Estimasi</span><br><b style="color:var(--red)">${RP(s.p)}</b></div><button class="btn" data-a="book">Lanjut Booking Servis →</button></div>`:'';save()}
+function render0(){const y=scrollY;render();scrollTo(0,y)}
+function modal(h,w){$('modal').innerHTML=h?`<div class="ov" data-a="close"><div class="md ${w||''}">${h}</div></div>`:''}
+function authM(){const t=S.tab;modal(`<div style="display:flex;justify-content:space-between;align-items:center"><b class="sg" style="color:var(--red);font-size:22px;letter-spacing:.12em">ARMS</b><button class="btn d s" data-a="close">✕</button></div>
+<div class="tabs" style="margin:18px 0 0"><button class="tab ${t==='login'?'on':''}" data-a="tab" data-v="login">Login Email</button><button class="tab ${t==='daftar'?'on':''}" data-a="tab" data-v="daftar">Daftar Akun</button></div>
+${t==='login'?`<form data-f="login"><label>Email</label><input name="email" type="email" required placeholder="nama@email.com"><label>Password</label><input name="password" type="password" required placeholder="Password"><p id="err" style="color:var(--red);font-size:13px;margin-top:8px"></p><button class="btn w" style="margin-top:12px">Masuk ke Sistem</button></form>`:`<form data-f="daftar"><label>Nama</label><input name="nama" required><label>Email</label><input name="email" type="email" required><label>No. HP</label><input name="no_hp" type="tel" required placeholder="08xx xxxx xxxx"><label>Password</label><input name="password" type="password" required minlength="6"><label>Merk Motor</label><input name="merk_motor" required placeholder="Honda Vario 125"><label>Plat Nomor</label><input name="plat_nomor" required placeholder="AB 1234 XY"><p id="err" style="color:var(--red);font-size:13px;margin-top:8px"></p><button class="btn w" style="margin-top:12px">Daftar & Masuk</button></form>`}
+<button class="btn d w" style="margin-top:12px;border-color:var(--amb);color:var(--amb)" data-a="demo">⚡ 1-Klik Login Demo (arel@athenaracing.id — Vario 125 & CRF 150L)</button>`)}
+function bookM(){const u=S.user,today=new Date().toISOString().slice(0,10),sel=S.sel;
+modal(`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:24px">Booking Servis</h2><button class="btn d s" data-a="close">✕</button></div>
+<form data-f="book"><label>Motor dari Garasi</label><select name="motor" id="mt">${u.motors.map((m,i)=>`<option value="${i}">${E(m.m)} — ${E(m.p)}</option>`).join('')}<option value="new">+ Tambah motor baru…</option></select>
+<div id="nm" style="display:none"><label>Merk / Tipe Motor Baru</label><input name="nm_m" placeholder="Yamaha NMAX 155"><label>Plat Nomor</label><input name="nm_p" placeholder="AB 9999 ZZ"></div>
+<label>Layanan Terpilih</label><div style="display:grid;gap:6px;max-height:210px;overflow:auto">${SV.map(s=>`<label class="ck"><input type="checkbox" name="sv" value="${s.id}" ${sel.includes(s.id)?'checked':''}><span style="flex:1">${s.n}</span><b class="sg" style="font-size:13px">${RP(s.p)}</b></label>`).join('')}</div>
+<div class="two" style="gap:12px"><div><label>Tanggal</label><input type="date" name="date" min="${today}" value="${today}" required></div><div><label>Jam</label><select name="time">${['09:00','10:00','11:00','13:00','14:00','15:00','16:00'].map(t=>`<option>${t}</option>`).join('')}</select></div></div>
+<p id="err" style="color:var(--red);font-size:13px;margin-top:8px"></p><button class="btn w" style="margin-top:12px">Konfirmasi Booking → Terbitkan Antrean</button></form>`,'wide')}
+function login(u){S.user=u;modal('');toast('Selamat datang, '+u.nama+'!');render0()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+if(a==='close'&&e.target.closest('.md')&&!t.classList.contains('btn')&&t.classList.contains('ov')&&e.target!==t)return;
+if(a==='go'){go(v)}
+else if(a==='auth'){S.tab='login';authM()}
+else if(a==='tab'){S.tab=v;authM()}
+else if(a==='close'){modal('')}
+else if(a==='demo'){login(S.users.find(x=>x.email===DEMO.email))}
+else if(a==='logout'){S.user=null;S.bk=null;toast('Anda keluar. Halaman publik tetap terbuka.');render0()}
+else if(a==='cat'){S.cat=v;render0()}
+else if(a==='tog'){const i=+v,k=S.sel.indexOf(i);k<0?S.sel.push(i):S.sel.splice(k,1);render0()}
+else if(a==='book'){if(!S.user){S.tab='login';authM();toast('Masuk dulu untuk booking servis')}else bookM()}
+else if(a==='adv'){if(S.bk&&S.bk.st<5){S.bk.st++;const q=S.queue.find(x=>x.k===S.bk.k);if(q){q.st=S.bk.st>=1?'Dikerjakan':'Menunggu';if(q.pit==='-')q.pit='Pit 03'}render0()}}
+else if(a==='ok'){S.bk.part='ok';toast('Part disetujui — Grand Total diperbarui');render0()}
+else if(a==='no'){S.bk.part='no';toast('Part tambahan ditolak');render0()}});
+document.addEventListener('change',e=>{if(e.target.id==='mt')$('nm').style.display=e.target.value==='new'?'block':'none'});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f,d=new FormData(f),er=$('err');
+if(k==='login'){const u=S.users.find(x=>x.email===d.get('email').trim().toLowerCase()&&x.pw===d.get('password'));u?login(u):er.textContent='Email atau password salah. Coba tombol Login Demo.'}
+else if(k==='daftar'){const em=d.get('email').trim().toLowerCase();if(S.users.some(x=>x.email===em)){er.textContent='Email sudah terdaftar.';return}const u={nama:d.get('nama').trim(),email:em,pw:d.get('password'),hp:d.get('no_hp'),odo:0,motors:[{m:d.get('merk_motor').trim(),p:d.get('plat_nomor').trim().toUpperCase()}]};S.users.push(u);login(u)}
+else if(k==='odo'){S.user.odo=+d.get('odo');toast('Odometer diperbarui');render0()}
+else if(k==='book'){const ids=d.getAll('sv').map(Number);if(!ids.length){er.textContent='Pilih minimal 1 layanan.';return}let m;if(d.get('motor')==='new'){const nm=(d.get('nm_m')||'').trim(),np=(d.get('nm_p')||'').trim().toUpperCase();if(!nm||!np){er.textContent='Isi merk dan plat motor baru.';return}m={m:nm,p:np};S.user.motors.push(m)}else m=S.user.motors[+d.get('motor')];
+const k2='ART-'+String(S.next).padStart(3,'0');S.next++;S.bk={k:k2,mo:m.m,pl:m.p,ids,date:d.get('date'),time:d.get('time'),st:0,part:'pending',pp:285000};
+S.queue.push({k:k2,mo:m.m.replace('Honda ',''),sv:ids.map(i=>sv(i).n).join(', '),pit:'-',st:'Menunggu'});S.sel=[];modal('');toast('Booking sukses — antrean '+k2);go('antrean');render0()}});
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>

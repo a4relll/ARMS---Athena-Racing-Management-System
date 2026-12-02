@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARMS Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f12; --card:#16191e; --raised:#1d2128; --border:#262b34; --outline:#475569;
+  --text:#f8fafc; --muted:#94a3b8; --red:#e53935; --green:#10b981; --amber:#f59e0b;
+  --font:'Plus_Jakarta_Sans','Plus Jakarta Sans',system-ui,sans-serif;
+  --display:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+
+/* Header */
+.header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;border-bottom:1px solid var(--border)}
+.brand{font:700 24px var(--display);letter-spacing:.96px;color:var(--red)}
+.header-right{display:flex;align-items:center;gap:12px}
+.badge-admin{background:var(--raised);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600}
+.btn-keluar{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;color:var(--muted)}
+.btn-keluar:hover{color:var(--text)}
+
+/* Layout */
+.content{padding:40px 80px 64px;display:flex;flex-direction:column;gap:40px;max-width:1440px;margin:0 auto}
+.section{display:flex;flex-direction:column;gap:20px}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h2{font-size:24px;font-weight:800;letter-spacing:-.12px}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.label{font-size:11px;font-weight:600;letter-spacing:1.32px;color:var(--muted);text-transform:uppercase}
+.kpi-value{font:700 30px var(--display)}
+.accent{width:40px;height:3px;border-radius:2px;background:var(--red)}
+.c-amber{color:var(--amber)} .c-green{color:var(--green)}
+.bg-amber{background:var(--amber)} .bg-green{background:var(--green)}
+
+/* Buttons */
+.btn{border-radius:8px;font-size:13px;font-weight:600;padding:9px 14px;border:1px solid transparent;white-space:nowrap;transition:filter .15s,background .15s}
+.btn-outline{background:transparent;border-color:var(--outline);color:var(--text)}
+.btn-outline:hover{background:var(--raised)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{filter:brightness(1.1)}
+.btn-danger{background:transparent;border-color:var(--red);color:var(--red)}
+.btn-danger:hover{background:rgba(229,57,53,.12)}
+.btn-red{background:var(--red);color:#fff;font-size:14px;padding:12px 22px}
+.btn-red:hover{filter:brightness(1.1)}
+
+/* Tabel konfirmasi */
+.table{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.table-scroll{overflow-x:auto}
+.tr{display:flex;align-items:center;gap:16px;padding:18px 20px;border-top:1px solid var(--border);min-width:900px}
+.tr.head{background:var(--raised);border-top:0;padding:12px 20px}
+.col-inv{width:90px;flex:none}.col-cust{width:190px;flex:none}.col-svc{width:220px;flex:none}
+.col-total{width:190px;flex:none}.col-act{flex:1;display:flex;gap:10px;align-items:center}
+.inv{font:700 14px var(--display);color:var(--red)}
+.name{font-weight:700;font-size:14px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.svc{font-size:14px;font-weight:500}
+.total{font:700 15px var(--display)}
+.empty{padding:32px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+
+/* Pit */
+.pit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pit{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.pit-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pit-title{font:700 20px var(--display);margin-top:4px}
+.badge{border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.66px;background:rgba(16,185,129,.15);color:var(--green)}
+.badge.idle{background:rgba(148,163,184,.15);color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:600}
+.select-wrap{position:relative}
+.select-wrap::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+select{width:100%;height:48px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:0 40px 0 16px;font:500 14px var(--font);appearance:none;-webkit-appearance:none}
+select:focus{outline:2px solid var(--outline);outline-offset:1px}
+.pit-actions{display:flex;gap:12px}
+.pit-actions .btn{flex:1;padding:12px 24px}
+
+/* Katalog */
+.list{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;padding:18px 24px;border-top:1px solid var(--border)}
+.row:first-child{border-top:0}
+.row .nm{flex:1;font-weight:700;font-size:15px;min-width:0}
+.row .est{width:120px;font:500 14px var(--display);color:var(--muted)}
+.row .price{width:140px;font:700 15px var(--display)}
+.toggle-group{display:flex;align-items:center;gap:10px}
+.toggle{position:relative;width:44px;height:24px;border-radius:999px;border:0;background:#334155;transition:background .2s;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle[aria-checked="true"]{background:var(--green)}
+.toggle[aria-checked="true"]::after{transform:translateX(20px)}
+.toggle-lbl{width:64px;font-size:13px;font-weight:600;color:var(--muted)}
+.toggle-lbl.on{color:var(--green)}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--raised);border:1px solid var(--border);padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Responsive */
+@media(max-width:1100px){
+  .header,.content{padding-left:32px;padding-right:32px}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .pit-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .header{padding:0 16px;height:auto;min-height:64px;flex-wrap:wrap;gap:8px;padding-block:12px}
+  .content{padding:24px 16px 48px;gap:32px}
+  .kpi-row{grid-template-columns:1fr}
+  h2{font-size:20px}
+  .row{flex-wrap:wrap;padding:16px}
+  .row .nm{flex-basis:100%}
+  .pit-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">ARMS ADMIN</div>
+  <div class="header-right">
+    <div class="badge-admin">Logged in as: admin@arms.id</div>
+    <button class="btn-keluar" id="btnKeluar">Keluar</button>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- KPI -->
+  <section class="kpi-row">
+    <div class="kpi"><span class="label">Menunggu Konfirmasi</span><span class="kpi-value c-amber" id="kpiPending">2 Pesanan</span><span class="accent bg-amber"></span></div>
+    <div class="kpi"><span class="label">Pit Aktif</span><span class="kpi-value c-green" id="kpiPit">2 / 2 Pit</span><span class="accent bg-green"></span></div>
+    <div class="kpi"><span class="label">Antrean Menunggu</span><span class="kpi-value" id="kpiQueue">3 Motor</span><span class="accent"></span></div>
+    <div class="kpi"><span class="label">Estimasi Omzet Hari Ini</span><span class="kpi-value" id="kpiRevenue">Rp 1.850.000</span><span class="accent"></span></div>
+  </section>
+
+  <!-- Section 1 -->
+  <section class="section">
+    <div class="section-header"><h2>Antrean Konfirmasi Pembayaran &amp; Booking Masuk</h2></div>
+    <div class="table">
+      <div class="table-scroll">
+        <div class="tr head">
+          <div class="col-inv label">Invoice</div><div class="col-cust label">Pelanggan</div>
+          <div class="col-svc label">Layanan</div><div class="col-total label">Total &amp; Metode</div>
+          <div class="col-act label">Aksi</div>
+        </div>
+        <div id="orders"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section">
+    <div class="section-header"><h2>Kontrol Progres Pit &amp; Upload Foto Part</h2></div>
+    <div class="pit-grid" id="pits"></div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Kelola Katalog Layanan &amp; Tarif</h2>
+      <button class="btn btn-red" id="btnTambah">+ Tambah Layanan Baru</button>
+    </div>
+    <div class="list" id="catalog"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<script>
+/* ===== Data (ganti dengan data dari API/database) ===== */
+const stages = [
+  "01 • Check-in & Penerimaan Motor",
+  "02 • Pembongkaran & Inspeksi Awal",
+  "03 • Pengerjaan & Pemasangan Part",
+  "04 • Quality Check & Dyno Test",
+  "05 • Finishing & Siap Diambil"
+];
+const orders = [
+  {inv:"#INV-005", cust:"Arel",  bike:"Vario 125", svc:"Paket Bore Up Harian", total:450000, method:"QRIS"},
+  {inv:"#INV-006", cust:"Dimas", bike:"CRF 150L",  svc:"Remap ECU Standalone", total:350000, method:"Transfer"}
+];
+const pits = [
+  {id:"PIT 01", job:"ART-003 • Tuning ECU", stage:2},
+  {id:"PIT 02", job:"ART-004 • Bore Up",    stage:1}
+];
+const catalog = [
+  {name:"Paket Bore Up Harian", est:180, price:450000, active:true},
+  {name:"Remap ECU Standalone", est:90,  price:350000, active:true},
+  {name:"Kirian / CVT Race",    est:60,  price:150000, active:true},
+  {name:"Dyno Test Standalone", est:30,  price:100000, active:false}
+];
+let queue = 3, revenue = 1850000;
+
+/* ===== Helpers ===== */
+const $ = s => document.querySelector(s);
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ===== Render ===== */
+function renderKpi(){
+  $("#kpiPending").textContent = orders.length + " Pesanan";
+  const active = pits.filter(p => p.job).length;
+  $("#kpiPit").textContent = active + " / " + pits.length + " Pit";
+  $("#kpiQueue").textContent = queue + " Motor";
+  $("#kpiRevenue").textContent = rp(revenue);
+}
+
+function renderOrders(){
+  const el = $("#orders");
+  if(!orders.length){ el.innerHTML = '<div class="empty">Tidak ada pesanan yang menunggu konfirmasi.</div>'; return; }
+  el.innerHTML = orders.map((o,i)=>`
+    <div class="tr">
+      <div class="col-inv inv">${esc(o.inv)}</div>
+      <div class="col-cust"><div class="name">${esc(o.cust)}</div><div class="sub">(${esc(o.bike)})</div></div>
+      <div class="col-svc svc">${esc(o.svc)}</div>
+      <div class="col-total"><div class="total">${rp(o.total)}</div><div class="sub">(${esc(o.method)})</div></div>
+      <div class="col-act">
+        <button class="btn btn-outline" data-act="bukti" data-i="${i}">Lihat Bukti</button>
+        <button class="btn btn-green" data-act="konfirmasi" data-i="${i}">Konfirmasi &amp; Masuk Antrean</button>
+        <button class="btn btn-danger" data-act="tolak" data-i="${i}">Tolak</button>
+      </div>
+    </div>`).join("");
+}
+
+function renderPits(){
+  $("#pits").innerHTML = pits.map((p,i)=>`
+    <div class="pit">
+      <div class="pit-head">
+        <div><div class="label">${p.id}</div><div class="pit-title">${p.job ? esc(p.job) : "Kosong"}</div></div>
+        <span class="badge ${p.job ? "" : "idle"}">${p.job ? "● AKTIF" : "● KOSONG"}</span>
+      </div>
+      <div class="field">
+        <label for="stage${i}">Status Tahap (01–05)</label>
+        <div class="select-wrap">
+          <select id="stage${i}" data-i="${i}" ${p.job ? "" : "disabled"}>
+            ${stages.map((s,k)=>`<option value="${k}" ${k===p.stage?"selected":""}>${s}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <div class="pit-actions">
+        <button class="btn btn-outline" data-act="upload" data-i="${i}" ${p.job ? "" : "disabled"}>+ Upload Foto Part/Dyno</button>
+        <button class="btn btn-green" data-act="selesai" data-i="${i}" ${p.job ? "" : "disabled"}>Selesaikan Servis</button>
+      </div>
+    </div>`).join("");
+}
+
+function renderCatalog(){
+  $("#catalog").innerHTML = catalog.map((c,i)=>`
+    <div class="row">
+      <div class="nm">${esc(c.name)}</div>
+      <div class="est">${c.est} Menit</div>
+      <div class="price">${rp(c.price)}</div>
+      <button class="btn btn-outline" data-act="edit" data-i="${i}">Edit Tarif</button>
+      <div class="toggle-group">
+        <button class="toggle" role="switch" aria-checked="${c.active}" aria-label="Aktifkan ${esc(c.name)}" data-act="toggle" data-i="${i}"></button>
+        <span class="toggle-lbl ${c.active?"on":""}">${c.active ? "Aktif" : "Nonaktif"}</span>
+      </div>
+    </div>`).join("");
+}
+
+/* ===== Events ===== */
+$("#orders").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const o = orders[b.dataset.i];
+  if(b.dataset.act === "bukti") toast("Membuka bukti pembayaran " + o.inv);
+  if(b.dataset.act === "konfirmasi"){
+    orders.splice(b.dataset.i,1); queue++; revenue += o.total;
+    toast(o.inv + " dikonfirmasi & masuk antrean");
+  }
+  if(b.dataset.act === "tolak"){
+    if(!confirm("Tolak pesanan " + o.inv + "?")) return;
+    orders.splice(b.dataset.i,1); toast(o.inv + " ditolak");
+  }
+  renderOrders(); renderKpi();
+});
+
+$("#pits").addEventListener("change", e=>{
+  if(e.target.matches("select")){
+    pits[e.target.dataset.i].stage = +e.target.value;
+    toast(pits[e.target.dataset.i].id + " diperbarui ke tahap " + stages[e.target.value].slice(0,2));
+  }
+});
+let uploadTarget = null;
+$("#pits").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const p = pits[b.dataset.i];
+  if(b.dataset.act === "upload"){ uploadTarget = p; $("#fileInput").click(); }
+  if(b.dataset.act === "selesai"){
+    if(!confirm("Selesaikan servis " + p.job + "?")) return;
+    p.job = null; toast("Servis selesai, " + p.id + " kini kosong");
+    renderPits(); renderKpi();
+  }
+});
+$("#fileInput").addEventListener("change", e=>{
+  if(e.target.files[0] && uploadTarget) toast("Foto \"" + e.target.files[0].name + "\" diunggah ke " + uploadTarget.id);
+  e.target.value = "";
+});
+
+$("#catalog").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const c = catalog[b.dataset.i];
+  if(b.dataset.act === "toggle"){ c.active = !c.active; renderCatalog(); }
+  if(b.dataset.act === "edit"){
+    const v = prompt("Tarif baru untuk " + c.name + " (Rp):", c.price);
+    const n = parseInt(String(v).replace(/\D/g,""), 10);
+    if(v !== null && n > 0){ c.price = n; renderCatalog(); toast("Tarif diperbarui"); }
+  }
+});
+
+$("#btnTambah").addEventListener("click", ()=>{
+  const name = prompt("Nama layanan baru:"); if(!name) return;
+  const est = parseInt(prompt("Estimasi (menit):","60"),10);
+  const price = parseInt(String(prompt("Tarif (Rp):","100000")).replace(/\D/g,""),10);
+  if(!(est > 0 && price > 0)) return toast("Data tidak valid");
+  catalog.push({name, est, price, active:true}); renderCatalog(); toast("Layanan ditambahkan");
+});
+$("#btnKeluar").addEventListener("click", ()=>{ if(confirm("Keluar dari akun admin?")) toast("Berhasil keluar (hubungkan ke logout backend)"); });
+
+renderKpi(); renderOrders(); renderPits(); renderCatalog();
+</script>
+</body>
+</html>
